@@ -1,202 +1,511 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>B Store | Özellikler</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B Store İndir | B Studio</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta name="description" content="B Store: yazılım paketlerini tek tıkla en güncel sürüme taşıyan, hafif ve kararlı indirme aracı. Windows 10 ve 11 için ücretsiz indir.">
+<meta name="author" content="B Studio">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="B Store İndir | B Studio">
+<meta property="og:description" content="Yazılım paketlerini tek tıkla en güncel sürüme taşıyan indirme aracı. Windows için.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://b-studio35.github.io/projects/B_Store/">
+<meta property="og:image" content="https://b-studio35.github.io/projects/B_Store/icon.png">
+<link rel="canonical" href="https://b-studio35.github.io/projects/B_Store/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/B%20Logo.png">
+<link rel="manifest" href="/manifest.json">
 
-    <style>
-        :root {
-            --bg-color: #0f0f0f;
-            --card-bg: #1a1a1a;
-            --accent-color: #ffffff;
-            --text-color: #ffffff;
-        }
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"B Store","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Yazılım paketlerini tek tıkla en güncel sürüme taşıyan, hafif ve kararlı indirme aracı.","image":"https://b-studio35.github.io/projects/B_Store/icon.png","author":{"@type":"Organization","name":"B Studio","url":"https://b-studio35.github.io/"}}
+</script>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 
-        .container {
-            max-width: 1000px;
-            width: 90%;
-            padding: 50px 0;
-        }
+<style>
+  :root {
+    --bg: #ffffff; --bg-alt: #f5f5f7; --text: #1d1d1f; --muted: #6e6e73;
+    --line: rgba(0, 0, 0, 0.12); --accent: #0066cc; --nav: rgba(255, 255, 255, 0.78);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #000000; --bg-alt: #161617; --text: #f5f5f7; --muted: #a1a1a6;
+    --line: rgba(255, 255, 255, 0.16); --accent: #2997ff; --nav: rgba(0, 0, 0, 0.78);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+  .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important;
+  }
 
-        /* Geri Dön Link Stili */
-        .back-link {
-            display: inline-block;
-            background-color: #333;
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-family: sans-serif;
-            margin-bottom: 20px;
-            transition: background 0.3s;
-        }
-        .back-link:hover {
-            background-color: #555;
-        }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+  body {
+    font-family: var(--font); background: var(--bg); color: var(--text);
+    line-height: 1.47; -webkit-font-smoothing: antialiased;
+    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
+  .mark { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
 
-        .logo {
-            width: 110px;
-            display: block;
-            margin: 0 auto 20px;
-            filter: drop-shadow(0 0 20px rgba(255,255,255,0.15));
-        }
+  /* Gezinme */
+  header {
+    position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top);
+    background: var(--nav); border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; min-height: 44px; }
+  .logo svg { width: 22px; height: 22px; stroke-width: 38; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  .links { display: flex; align-items: center; gap: 28px; margin-right: 16px; font-size: 13px; }
+  .links a { color: var(--muted); transition: color .2s ease; }
+  .links a:hover, .links a[aria-current="page"] { color: var(--text); }
+  .icon-btn, .lang-btn {
+    background: none; border: 0; cursor: pointer; color: var(--muted);
+    min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  }
+  .lang-btn { font: 600 13px var(--font); letter-spacing: .02em; }
+  .icon-btn:hover, .lang-btn:hover { color: var(--text); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  #menu-btn { display: none; }
+  @media (max-width: 760px) {
+    #menu-btn { display: grid; }
+    .links {
+      display: none; position: absolute; top: calc(52px + env(safe-area-inset-top)); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 24px 18px; font-size: 19px;
+    }
+    .links a { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+    .links a:last-child { border-bottom: 0; }
+    header.open .links { display: flex; }
+  }
 
-        h1 {
-            text-align: center;
-            font-size: 2.7rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #ffffff, #9f9f9f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  /* Giriş */
+  .hero { text-align: center; padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 7vw, 80px); }
+  .app-icon {
+    width: clamp(96px, 16vw, 132px); height: auto; border-radius: 23%; display: block; margin: 0 auto 28px;
+    box-shadow: var(--shadow);
+  }
+  .hero h1 { font-size: clamp(42px, 8vw, 80px); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }
+  .hero p { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); max-width: 620px; margin: 20px auto 0; line-height: 1.4; letter-spacing: -0.01em; }
+  .links-row { margin-top: 32px; display: flex; gap: 12px 28px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .btn { background: var(--accent); color: #fff; padding: 14px 30px; border-radius: 980px; font-size: 18px; font-weight: 500; transition: opacity .2s ease; display: inline-flex; align-items: center; gap: 10px; }
+  [data-theme="dark"] .btn { color: #000; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .link { color: var(--accent); font-size: 19px; }
+  @media (hover: hover) { .btn:hover { opacity: .85; } .link:hover { text-decoration: underline; } }
+  .meta { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
-        p.subtitle {
-            text-align: center;
-            color: #888;
-            margin-bottom: 50px;
-            font-size: 1.05rem;
-        }
+  section { padding: clamp(64px, 10vw, 120px) 0; }
+  h2.big { font-size: clamp(30px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
+  /* Uygulama önizlemesi (çizim) */
+  .preview { background: var(--bg-alt); padding: clamp(48px, 8vw, 96px) 0; overflow: hidden; }
+  .mock {
+    width: min(720px, 100%); margin: 0 auto; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; text-align: left;
+  }
+  .mock-bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .mock-bar svg { width: 20px; height: 20px; stroke-width: 38; }
+  .mock-bar b { font-weight: 600; font-size: 15px; }
+  .mock-search { margin-left: auto; width: 34%; min-width: 90px; height: 28px; border-radius: 14px; background: var(--bg-alt); }
+  .mock-tabs { display: flex; gap: 22px; padding: 12px 20px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
+  .mock-tabs span { padding-bottom: 10px; border-bottom: 3px solid transparent; }
+  .mock-tabs span.on { color: var(--text); border-color: var(--accent); }
+  .mock-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  .mock-row + .mock-row::before { content: ""; position: absolute; top: 0; left: 82px; right: 0; border-top: 1px solid var(--line); }
+  .mock-ico { width: 48px; height: 48px; border-radius: 11px; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 20px; flex: none; }
+  .mock-txt { min-width: 0; flex: 1; }
+  .mock-txt b { display: block; font-size: 15px; font-weight: 600; }
+  .mock-txt i { display: block; font-style: normal; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock-pill { background: var(--bg-alt); color: var(--accent); font-weight: 600; font-size: 13px; padding: 6px 16px; border-radius: 980px; flex: none; }
 
-        .feature-card {
-            background-color: var(--card-bg);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #333;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            text-align: center;
-        }
+  /* Özellikler */
+  .cols { margin-top: 56px; display: grid; gap: 44px 48px; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .cols { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .cols { grid-template-columns: repeat(3, 1fr); gap: 56px; } }
+  .cols h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+  .cols p { margin-top: 8px; color: var(--muted); font-size: 17px; max-width: 330px; }
 
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: #666;
-        }
+  /* Kurulum */
+  .steps-wrap { background: var(--bg-alt); }
+  .steps { margin-top: 48px; display: grid; gap: 32px; grid-template-columns: 1fr; counter-reset: step; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+  .steps li { list-style: none; counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--text); color: var(--bg); font-weight: 600; font-size: 18px; margin-bottom: 16px;
+  }
+  .steps h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+  .reqs { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 36px; color: var(--muted); font-size: 16px; }
+  .reqs b { color: var(--text); font-weight: 600; }
 
-        .feature-card i {
-            font-size: 40px;
-            color: var(--accent-color);
-            margin-bottom: 20px;
-        }
+  /* SSS */
+  .faq-list { margin-top: 48px; max-width: 760px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 22px 0; font-size: clamp(18px, 2.2vw, 21px); font-weight: 600; letter-spacing: -0.015em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .25s ease;
+  }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details p { padding: 0 40px 24px 0; color: var(--muted); font-size: 17px; max-width: 640px; }
 
-        .feature-card h3 {
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
+  .closing { text-align: center; background: var(--bg-alt); }
 
-        .feature-card p {
-            color: #bbb;
-            line-height: 1.6;
-        }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+  footer nav { gap: 20px; }
+  footer a { display: inline-block; padding: 6px 0; }
+  @media (hover: hover) { footer a:hover { color: var(--text); } }
 
-        .download-footer {
-            margin-top: 60px;
-            text-align: center;
-        }
-
-        .btn-download {
-            background: white;
-            color: black;
-            padding: 15px 40px;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        .btn-download:hover {
-            box-shadow: 0 0 20px rgba(255,255,255,0.25);
-            transform: translateY(-3px);
-        }
-
-        .version {
-            margin-top: 20px;
-            color: #666;
-            font-size: 0.95rem;
-        }
-    </style>
+  @media (max-width: 560px) {
+    .wrap { width: min(1120px, 100% - 40px); }
+    .mock-bar, .mock-tabs, .mock-row { padding-left: 14px; padding-right: 14px; }
+    .mock-tabs { gap: 14px; font-size: 13px; }
+    .mock-row + .mock-row::before { left: 76px; }
+    details p { padding-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } summary::after { transition: none; } }
+</style>
 </head>
 
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="b-mark" viewBox="0 0 500 500"><path d="M255 45 L455 247 L40 247 L255 460 Z"/></symbol>
+  </svg>
 
-    <div class="container">
-
-        <a href="https://b-studio35.github.io/projects/" class="back-link">
-            <i class="fas fa-arrow-left"></i> Geri Dön
-        </a>
-
-        <img src="logo.png" class="logo">
-
-        <h1>B Store v1.4</h1>
-
-        <p class="subtitle">
-            Modern ve hızlı uygulama mağazası deneyimi.
-        </p>
-
-        <div class="features-grid">
-
-            <div class="feature-card">
-                <i class="fas fa-bolt"></i>
-                <h3>Ultra Hızlı</h3>
-                <p>Optimize edilmiş altyapı sayesinde uygulamalarınızı hızlı şekilde indirin ve yönetin.</p>
-            </div>
-
-            <div class="feature-card">
-                <i class="fas fa-layer-group"></i>
-                <h3>Modern Arayüz</h3>
-                <p>Minimal ve karanlık tema destekli şık kullanıcı arayüzü ile rahat kullanım deneyimi.</p>
-            </div>
-
-            <div class="feature-card">
-                <i class="fas fa-download"></i>
-                <h3>Kolay İndirme</h3>
-                <p>Tek tıkla uygulama kurulum sistemi sayesinde dosyalarınıza anında erişin.</p>
-            </div>
-
-            <div class="feature-card">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Güvenli Sistem</h3>
-                <p>Güvenli bağlantı ve stabil yapı ile sorunsuz uygulama yönetimi.</p>
-            </div>
-
-            <div class="feature-card">
-                <i class="fas fa-rocket"></i>
-                <h3>Performans Odaklı</h3>
-                <p>Düşük sistem kullanımı sayesinde hızlı ve akıcı mağaza deneyimi sunar.</p>
-            </div>
-
+  <header id="top">
+    <div class="wrap bar">
+      <a href="/" class="logo" data-i18n-aria="home_aria" aria-label="B Studio ana sayfa">
+        <svg class="mark" viewBox="0 0 500 500" aria-hidden="true"><use href="#b-mark"/></svg>
+        B Studio
+      </a>
+      <nav data-i18n-aria="nav_aria" aria-label="Ana gezinme">
+        <div class="links" id="links">
+          <a href="/" data-i18n="nav_home">Ana sayfa</a>
+          <a href="/projects/" aria-current="page" data-i18n="nav_projects">Projeler</a>
+          <a href="/about" data-i18n="nav_about">Hakkında</a>
+          <a href="https://github.com/b-studio35" target="_blank" rel="noopener">GitHub</a>
         </div>
-
-        <div class="download-footer">
-            <a href="B Store.zip" class="btn-download">
-                <i class="fas fa-download"></i> B Store İndir
-            </a>
-            <div class="version">
-                1.4 • Windows
-            </div>
-        </div>
-
+        <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch to English">EN</button>
+        <button class="icon-btn" id="theme-toggle" type="button" data-i18n-aria="theme_aria" aria-label="Temayı değiştir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </nav>
     </div>
+  </header>
 
+  <main>
+    <section class="hero" style="padding-bottom: clamp(48px, 7vw, 80px)">
+      <div class="wrap">
+        <img class="app-icon" src="icon.png" width="132" height="132" alt="B Store">
+        <h1>B Store</h1>
+        <p data-i18n="hero_p">Yazılım paketlerini tek tıkla en güncel sürüme taşıyan, hafif ve kararlı indirme aracı.</p>
+        <div class="links-row">
+          <a class="btn js-dl" href="https://github.com/B-Studio35/B-Store/releases/latest" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+            <span data-i18n="dl_btn">Windows için indir</span>
+          </a>
+          <a class="link js-notes" href="https://github.com/B-Studio35/B-Store/releases" target="_blank" rel="noopener" data-i18n="notes_link">Sürüm notları</a>
+        </div>
+        <p class="meta" id="dl-meta" data-i18n="meta_default">Windows 10 ve 11, 64 bit</p>
+      </div>
+    </section>
+
+    <section class="preview" aria-hidden="true" style="padding: clamp(48px, 8vw, 96px) 0">
+      <div class="wrap">
+        <div class="mock">
+          <div class="mock-bar">
+            <svg class="mark" viewBox="0 0 500 500"><use href="#b-mark"/></svg>
+            <b>B Store</b>
+            <span class="mock-search"></span>
+          </div>
+          <div class="mock-tabs">
+            <span class="on" data-i18n="m_tab1">Keşfet</span>
+            <span data-i18n="m_tab2">Yüklü</span>
+            <span data-i18n="m_tab3">Güncellemeler</span>
+          </div>
+          <div class="mock-row">
+            <span class="mock-ico" style="background:#0a84ff">B</span>
+            <span class="mock-txt"><b>B OS</b><i data-i18n="m_sub1">Sıfırdan yazılan yeni nesil bir işletim sistemi.</i></span>
+            <span class="mock-pill" data-i18n="m_get">Yükle</span>
+          </div>
+          <div class="mock-row">
+            <span class="mock-ico" style="background:#30d158">B</span>
+            <span class="mock-txt"><b>B Macro</b><i data-i18n="m_sub2">Tekrarlayan görevleri otomatiğe bağla.</i></span>
+            <span class="mock-pill" data-i18n="m_open">Aç</span>
+          </div>
+          <div class="mock-row">
+            <span class="mock-ico" style="background:#ff9f0a">Y</span>
+            <span class="mock-txt"><b>Yakup TV Simulator</b><i data-i18n="m_sub3">Hızlı tempolu bir arcade scooter oyunu.</i></span>
+            <span class="mock-pill" data-i18n="m_update">Güncelle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="feat-title">
+      <div class="wrap">
+        <h2 class="big" id="feat-title" data-i18n="feat_h">Özellikler.</h2>
+        <div class="cols">
+          <div><h3 data-i18n="f1_h">Git gerekmez</h3><p data-i18n="f1_p">Uygulamalar doğrudan GitHub’dan indirilir. Bilgisayarında git kurulu olması gerekmez.</p></div>
+          <div><h3 data-i18n="f2_h">Tek tıkla güncelleme</h3><p data-i18n="f2_p">Yeni sürüm çıkınca Güncelle’ye basman yeter. İstersen açılışta kendiliğinden güncellenir.</p></div>
+          <div><h3 data-i18n="f3_h">Anında açılış</h3><p data-i18n="f3_p">Pencereyi kapatınca tepside bekler, tekrar açılış anlıktır.</p></div>
+          <div><h3 data-i18n="f4_h">Açık ve koyu tema</h3><p data-i18n="f4_p">Windows temanı takip eder, istersen elle değiştirirsin.</p></div>
+          <div><h3 data-i18n="f5_h">Çevrimdışı da çalışır</h3><p data-i18n="f5_p">İnternet yokken yüklü uygulamalarını yine açabilirsin.</p></div>
+          <div><h3 data-i18n="f6_h">İstediğin klasöre kur</h3><p data-i18n="f6_p">Varsayılan indirme klasörünü ayarlardan değiştirebilirsin.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-wrap" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 class="big" id="steps-title" data-i18n="steps_h">Kurulum.</h2>
+        <ol class="steps">
+          <li><h3 data-i18n="s1">Kurulum dosyasını indir.</h3></li>
+          <li><h3 data-i18n="s2">Çalıştır ve sihirbazı izle.</h3></li>
+          <li><h3 data-i18n="s3">Listeden bir uygulama seç, Yükle’ye bas.</h3></li>
+        </ol>
+        <div class="reqs">
+          <span><b data-i18n="r1_k">Sistem</b> <span data-i18n="r1_v">Windows 10 veya 11, 64 bit</span></span>
+          <span><b data-i18n="r2_k">Bağlantı</b> <span data-i18n="r2_v">Uygulamaları indirmek için internet</span></span>
+          <span><b data-i18n="r3_k">Ek yazılım</b> <span data-i18n="r3_v">Gerekmez</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="big" id="faq-title" data-i18n="faq_h">Sık sorulan sorular.</h2>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="q1">Windows “bilgisayarını korudu” uyarısı gösteriyor, güvenli mi?</summary>
+            <p data-i18n="a1">Kurulum dosyası henüz kod imzalı değil, bu yüzden Windows SmartScreen yeni dosyalarda uyarı gösterebilir. “Daha fazla bilgi”ye, sonra “Yine de çalıştır”a basarak devam edebilirsin. Dosyayı yalnızca bu sayfadan ya da B Studio’nun GitHub sayfasından indir.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">Git kurmam gerekir mi?</summary>
+            <p data-i18n="a2">Hayır. B Store uygulamaları doğrudan GitHub’dan indirir, ek bir yazılım gerekmez.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">Pencereyi kapattım ama uygulama hâlâ çalışıyor.</summary>
+            <p data-i18n="a3">Hızlı açılış için tepside (gizli simgeler) bekler. Tamamen kapatmak için simgeye sağ tıklayıp Çıkış’ı seç. Bu davranışı Ayarlar’dan kapatabilirsin.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">B Store’u nasıl kaldırırım?</summary>
+            <p data-i18n="a4">Windows Ayarları’nda Uygulamalar bölümünden kaldırabilirsin. Kaldırırken ayarlarının da silinip silinmeyeceği sorulur. B Store ile kurduğun uygulamalar silinmez.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 class="big" id="close-title" data-i18n="close_h">B Store’u indir.</h2>
+        <div class="links-row">
+          <a class="btn js-dl" href="https://github.com/B-Studio35/B-Store/releases/latest" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+            <span data-i18n="dl_btn">Windows için indir</span>
+          </a>
+          <a class="link" href="/projects/" data-i18n="all_projects">Tüm projeler</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span data-i18n="foot">© 2026 B Studio. İzmir.</span>
+      <nav data-i18n-aria="foot_aria" aria-label="Alt gezinme">
+        <a href="/" data-i18n="nav_home">Ana sayfa</a>
+        <a href="/projects/" data-i18n="nav_projects">Projeler</a>
+        <a href="/about" data-i18n="nav_about">Hakkında</a>
+        <a href="https://github.com/b-studio35" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* GitHub deposu: sürümler burada yayınlanır. Farklıysa yalnızca bu satırı değiştir. */
+      var REPO = 'B-Studio35/B-Store';
+
+      var I18N = {
+        tr: {
+          title: 'B Store İndir | B Studio',
+          desc: 'B Store: yazılım paketlerini tek tıkla en güncel sürüme taşıyan, hafif ve kararlı indirme aracı. Windows 10 ve 11 için ücretsiz indir.',
+          home_aria: 'B Studio ana sayfa', nav_aria: 'Ana gezinme', foot_aria: 'Alt gezinme',
+          theme_aria: 'Temayı değiştir', lang_aria: 'Switch to English', menu_open: 'Menüyü aç', menu_close: 'Menüyü kapat',
+          nav_home: 'Ana sayfa', nav_projects: 'Projeler', nav_about: 'Hakkında',
+          hero_p: 'Yazılım paketlerini tek tıkla en güncel sürüme taşıyan, hafif ve kararlı indirme aracı.',
+          dl_btn: 'Windows için indir', notes_link: 'Sürüm notları', meta_default: 'Windows 10 ve 11, 64 bit',
+          meta_ver: function (v, mb) { return 'Sürüm ' + v + (mb ? ', ' + mb + ' MB' : '') + '. Windows 10 ve 11, 64 bit'; },
+          m_tab1: 'Keşfet', m_tab2: 'Yüklü', m_tab3: 'Güncellemeler',
+          m_sub1: 'Sıfırdan yazılan yeni nesil bir işletim sistemi.', m_sub2: 'Tekrarlayan görevleri otomatiğe bağla.',
+          m_sub3: 'Hızlı tempolu bir arcade scooter oyunu.', m_get: 'Yükle', m_open: 'Aç', m_update: 'Güncelle',
+          feat_h: 'Özellikler.',
+          f1_h: 'Git gerekmez', f1_p: 'Uygulamalar doğrudan GitHub’dan indirilir. Bilgisayarında git kurulu olması gerekmez.',
+          f2_h: 'Tek tıkla güncelleme', f2_p: 'Yeni sürüm çıkınca Güncelle’ye basman yeter. İstersen açılışta kendiliğinden güncellenir.',
+          f3_h: 'Anında açılış', f3_p: 'Pencereyi kapatınca tepside bekler, tekrar açılış anlıktır.',
+          f4_h: 'Açık ve koyu tema', f4_p: 'Windows temanı takip eder, istersen elle değiştirirsin.',
+          f5_h: 'Çevrimdışı da çalışır', f5_p: 'İnternet yokken yüklü uygulamalarını yine açabilirsin.',
+          f6_h: 'İstediğin klasöre kur', f6_p: 'Varsayılan indirme klasörünü ayarlardan değiştirebilirsin.',
+          steps_h: 'Kurulum.', s1: 'Kurulum dosyasını indir.', s2: 'Çalıştır ve sihirbazı izle.', s3: 'Listeden bir uygulama seç, Yükle’ye bas.',
+          r1_k: 'Sistem', r1_v: 'Windows 10 veya 11, 64 bit', r2_k: 'Bağlantı', r2_v: 'Uygulamaları indirmek için internet',
+          r3_k: 'Ek yazılım', r3_v: 'Gerekmez',
+          faq_h: 'Sık sorulan sorular.',
+          q1: 'Windows “bilgisayarını korudu” uyarısı gösteriyor, güvenli mi?',
+          a1: 'Kurulum dosyası henüz kod imzalı değil, bu yüzden Windows SmartScreen yeni dosyalarda uyarı gösterebilir. “Daha fazla bilgi”ye, sonra “Yine de çalıştır”a basarak devam edebilirsin. Dosyayı yalnızca bu sayfadan ya da B Studio’nun GitHub sayfasından indir.',
+          q2: 'Git kurmam gerekir mi?', a2: 'Hayır. B Store uygulamaları doğrudan GitHub’dan indirir, ek bir yazılım gerekmez.',
+          q3: 'Pencereyi kapattım ama uygulama hâlâ çalışıyor.',
+          a3: 'Hızlı açılış için tepside (gizli simgeler) bekler. Tamamen kapatmak için simgeye sağ tıklayıp Çıkış’ı seç. Bu davranışı Ayarlar’dan kapatabilirsin.',
+          q4: 'B Store’u nasıl kaldırırım?',
+          a4: 'Windows Ayarları’nda Uygulamalar bölümünden kaldırabilirsin. Kaldırırken ayarlarının da silinip silinmeyeceği sorulur. B Store ile kurduğun uygulamalar silinmez.',
+          close_h: 'B Store’u indir.', all_projects: 'Tüm projeler',
+          foot: '© 2026 B Studio. İzmir.'
+        },
+        en: {
+          title: 'Download B Store | B Studio',
+          desc: 'B Store: a lightweight, stable download tool that moves your software packages to the latest version in one click. Free for Windows 10 and 11.',
+          home_aria: 'B Studio home', nav_aria: 'Main navigation', foot_aria: 'Footer navigation',
+          theme_aria: 'Toggle theme', lang_aria: 'Türkçe’ye geç', menu_open: 'Open menu', menu_close: 'Close menu',
+          nav_home: 'Home', nav_projects: 'Projects', nav_about: 'About',
+          hero_p: 'A lightweight, stable download tool that moves your software packages to the latest version in one click.',
+          dl_btn: 'Download for Windows', notes_link: 'Release notes', meta_default: 'Windows 10 and 11, 64-bit',
+          meta_ver: function (v, mb) { return 'Version ' + v + (mb ? ', ' + mb + ' MB' : '') + '. Windows 10 and 11, 64-bit'; },
+          m_tab1: 'Discover', m_tab2: 'Installed', m_tab3: 'Updates',
+          m_sub1: 'A next-generation operating system, written from scratch.', m_sub2: 'Automate repetitive tasks.',
+          m_sub3: 'A fast-paced arcade scooter game.', m_get: 'Get', m_open: 'Open', m_update: 'Update',
+          feat_h: 'Features.',
+          f1_h: 'No git needed', f1_p: 'Apps are downloaded straight from GitHub. You don’t need git installed.',
+          f2_h: 'One-click updates', f2_p: 'When a new version is out, just press Update. Or let it update itself at startup.',
+          f3_h: 'Instant launch', f3_p: 'It waits in the tray after you close the window, so reopening is immediate.',
+          f4_h: 'Light and dark theme', f4_p: 'Follows your Windows theme, or switch it by hand.',
+          f5_h: 'Works offline too', f5_p: 'Open your installed apps even without an internet connection.',
+          f6_h: 'Install anywhere', f6_p: 'Change the default download folder in Settings.',
+          steps_h: 'Setup.', s1: 'Download the installer.', s2: 'Run it and follow the wizard.', s3: 'Pick an app from the list and press Get.',
+          r1_k: 'System', r1_v: 'Windows 10 or 11, 64-bit', r2_k: 'Connection', r2_v: 'Internet to download apps',
+          r3_k: 'Extra software', r3_v: 'None needed',
+          faq_h: 'Frequently asked questions.',
+          q1: 'Windows shows a “protected your PC” warning. Is it safe?',
+          a1: 'The installer isn’t code-signed yet, so Windows SmartScreen may warn about new files. Press “More info”, then “Run anyway” to continue. Only download the file from this page or B Studio’s GitHub page.',
+          q2: 'Do I need to install git?', a2: 'No. B Store downloads apps straight from GitHub, no extra software needed.',
+          q3: 'I closed the window but the app is still running.',
+          a3: 'It waits in the tray (hidden icons) for a fast launch. To quit completely, right-click the icon and choose Exit. You can turn this off in Settings.',
+          q4: 'How do I uninstall B Store?',
+          a4: 'Remove it from Apps in Windows Settings. You’ll be asked whether to delete its settings too. Apps you installed with B Store are not removed.',
+          close_h: 'Download B Store.', all_projects: 'All projects',
+          foot: '© 2026 B Studio. İzmir, Türkiye.'
+        }
+      };
+
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (lang !== 'tr' && lang !== 'en') lang = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+
+      var header = document.getElementById('top');
+      var menuBtn = document.getElementById('menu-btn');
+      var langBtn = document.getElementById('lang-btn');
+      var metaEl = document.getElementById('dl-meta');
+      var release = null;  // {version, mb}
+
+      function menuLabel() {
+        var open = header.classList.contains('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', I18N[lang][open ? 'menu_close' : 'menu_open']);
+      }
+      function renderMeta() {
+        var d = I18N[lang];
+        metaEl.textContent = release ? d.meta_ver(release.version, release.mb) : d.meta_default;
+      }
+      function applyLang() {
+        var d = I18N[lang];
+        root.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var v = d[el.getAttribute('data-i18n')];
+          if (typeof v === 'string') el.textContent = v;
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', d[el.getAttribute('data-i18n-aria')]); });
+        document.title = d.title;
+        var m = document.querySelector('meta[name="description"]');
+        if (m) m.setAttribute('content', d.desc);
+        var og = document.querySelector('meta[property="og:title"]');
+        if (og) og.setAttribute('content', d.title);
+        langBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
+        langBtn.setAttribute('aria-label', d.lang_aria);
+        renderMeta();
+        menuLabel();
+      }
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'tr' ? 'en' : 'tr';
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        applyLang();
+      });
+
+      var animTimer;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.classList.add('theme-anim');
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        clearTimeout(animTimer);
+        animTimer = setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+      });
+
+      function setMenu(open) { header.classList.toggle('open', open); menuLabel(); }
+      menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+      document.getElementById('links').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 760) setMenu(false); });
+
+      applyLang();
+
+      /* En son sürümün kurulum dosyasını (.exe) bulup indirme düğmelerini ona bağlar.
+         Bulunamazsa düğmeler sürümler sayfasına gider (varsayılan adres). */
+      if (window.fetch) {
+        fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' } })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (rel) {
+            var asset = null;
+            (rel.assets || []).forEach(function (a) {
+              if (/\.exe$/i.test(a.name) && (!asset || /setup/i.test(a.name))) asset = a;
+            });
+            if (!asset) return;
+            document.querySelectorAll('.js-dl').forEach(function (el) { el.setAttribute('href', asset.browser_download_url); });
+            release = {
+              version: String(rel.tag_name || '').replace(/^v/i, ''),
+              mb: asset.size ? (asset.size / 1048576).toFixed(1) : ''
+            };
+            renderMeta();
+          })
+          .catch(function () { /* sessizce varsayılan bağlantıda kal */ });
+      }
+    })();
+  </script>
 </body>
 </html>
